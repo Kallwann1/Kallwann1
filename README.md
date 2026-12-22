@@ -23,7 +23,7 @@
 
 ## whoami
 
-I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Malang**. I build clean, reliable, and well-structured web applications across **TypeScript, Next.js, Laravel, Node.js, Express, PostgreSQL, and Docker** — pairing solid backend architecture with sharp, responsive UI. Beyond web development, I also explore **networking** (Cisco, MikroTik, Linux), **IoT & 3D** (ESP32, BLE, Blender), and **cybersecurity fundamentals** (Python, Nmap, Wireshark, web security). Currently open to internships, freelance, and interesting collaborations.
+I'm **Haikal**  an Informatics Engineering student at **Universitas Negeri Malang**. I build web applications across **TypeScript, Next.js, Laravel, Node.js, Express, PostgreSQL, and Docker**, pairing solid backend architecture with sharp, responsive UI. Beyond web development, I also explore **networking** (Cisco, MikroTik, Linux), **IoT & 3D** (ESP32, BLE, Blender), and **cybersecurity fundamentals** (Python, Nmap, Wireshark, web security). Currently open to internships, freelance, and interesting collaborations.
 
 ---
 
