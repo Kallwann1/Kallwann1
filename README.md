@@ -58,12 +58,11 @@ I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Ma
 ---
 
 <p align="center">
-  <img width="88%" src="./profile-summary-card-output/tokyonight/0-profile-details.svg" alt="Kallwann1 contribution graph" />
+  <img width="92%" src="./assets/commit-stream.svg" alt="Kallwann1 commit stream" />
 </p>
 
 <p align="center">
-  <img height="175" src="https://streak-stats.demolab.com?user=Kallwann1&theme=tokyonight&hide_border=false&border=30363d&background=0d1117&ring=38bdf8&fire=ff6b2b&currStreakLabel=38bdf8" alt="Kallwann1 GitHub streak stats" />
-  <img height="175" src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="Kallwann1 top languages by repo" />
+  <img width="92%" src="./assets/top-languages.svg" alt="Kallwann1 top languages" />
 </p>
 
 ---
