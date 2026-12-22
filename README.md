@@ -23,7 +23,7 @@
 
 ## whoami
 
-I'm **Haikal** — a student at **Universitas Negeri Malang** building web applications with **Laravel, PHP, MySQL, JavaScript, Bootstrap, and Docker**. Focused on turning ideas into clean, working systems deployed end-to-end.
+I'm **Haikal** —  an Informatics Engineering student building web applications with **Laravel, PHP, MySQL, JavaScript, Bootstrap, and Docker**. Focused on turning ideas into clean, working systems deployed end-to-end.
 
 ---
 
