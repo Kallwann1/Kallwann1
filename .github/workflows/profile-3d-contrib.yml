@@ -2,7 +2,7 @@ name: Generate 3D Contribution Calendar
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "15 0 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -13,6 +13,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    concurrency:
+      group: kallwann1-main-commit
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -28,6 +31,8 @@ jobs:
           git add profile-3d-contrib/
           if ! git diff --cached --quiet; then
             git commit -m "chore: update 3D contribution calendar SVGs"
-            git pull --rebase origin main
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 2
+            done
           fi
