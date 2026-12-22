@@ -23,7 +23,7 @@
 
 ## whoami
 
-I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Malang**. I build clean, reliable, and well-structured web applications across **TypeScript, Next.js, Laravel, Node.js, PostgreSQL, and Docker** — pairing solid backend architecture with sharp, responsive UI. Currently open to internships, freelance, and interesting collaborations.
+I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Malang**. I build clean, reliable, and well-structured web applications across **TypeScript, Next.js, Laravel, Node.js, Express, PostgreSQL, and Docker** — pairing solid backend architecture with sharp, responsive UI. Beyond web development, I also explore **networking** (Cisco, MikroTik, Linux), **IoT & 3D** (ESP32, BLE, Blender), and **cybersecurity fundamentals** (Python, Nmap, Wireshark, web security). Currently open to internships, freelance, and interesting collaborations.
 
 ---
 
@@ -47,6 +47,10 @@ I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Ma
   <img src="https://img.shields.io/badge/Git-161b22?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
   <img src="https://img.shields.io/badge/GitHub-161b22?style=flat-square&logo=github&logoColor=f0f6fc" alt="GitHub" />
   <img src="https://img.shields.io/badge/VS_Code-161b22?style=flat-square&logo=visualstudiocode&logoColor=007ACC" alt="VS Code" />
+</p>
+
+<p align="center">
+  <code>also &gt; Express · Linux · Cisco · MikroTik · ESP32 &amp; BLE · Blender 3D · Python · Nmap · Wireshark</code>
 </p>
 
 <br/>
