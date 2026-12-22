@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate custom dark-theme GitHub analytics SVGs (commit stream & language bar)."""
+"""Generate custom dark-theme GitHub analytics SVGs (commit stream, language bar, productive time WIB)."""
 
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ TEXT = "#e6edf3"
 MUTED = "#8b949e"
 CYAN = "#38bdf8"
 ORANGE = "#ff6b2b"
+WIB = dt.timezone(dt.timedelta(hours=7))
 
 
 def graphql(query: str, variables: dict, token: str) -> dict:
@@ -45,7 +46,7 @@ def graphql(query: str, variables: dict, token: str) -> dict:
     return data["data"]
 
 
-def fetch_github_data(username: str, token: str) -> tuple[list[tuple[str, int]], list[dict], int]:
+def fetch_github_data(username: str, token: str) -> tuple[list[tuple[str, int]], list[dict], int, list[int]]:
     now = dt.datetime.now(dt.timezone.utc)
     start = now - dt.timedelta(days=30)
 
@@ -74,6 +75,17 @@ def fetch_github_data(username: str, token: str) -> tuple[list[tuple[str, int]],
                 }
               }
             }
+            defaultBranchRef {
+              target {
+                ... on Commit {
+                  history(first: 100) {
+                    nodes {
+                      committedDate
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -96,21 +108,31 @@ def fetch_github_data(username: str, token: str) -> tuple[list[tuple[str, int]],
     days = days[-30:]
 
     lang_totals: dict[str, dict] = {}
+    hour_counts = [0] * 24
     repos_node = user["repositories"]
     repo_count = int(repos_node["totalCount"])
     for repo in repos_node["nodes"]:
-        if not repo or not repo.get("languages"):
+        if not repo:
             continue
-        for edge in repo["languages"]["edges"]:
-            size = int(edge["size"])
-            name = edge["node"]["name"]
-            color = edge["node"]["color"] or CYAN
-            if name not in lang_totals:
-                lang_totals[name] = {"name": name, "color": color, "size": 0}
-            lang_totals[name]["size"] += size
+        if repo.get("languages"):
+            for edge in repo["languages"]["edges"]:
+                size = int(edge["size"])
+                name = edge["node"]["name"]
+                color = edge["node"]["color"] or CYAN
+                if name not in lang_totals:
+                    lang_totals[name] = {"name": name, "color": color, "size": 0}
+                lang_totals[name]["size"] += size
+        branch_ref = repo.get("defaultBranchRef") or {}
+        target = branch_ref.get("target") or {}
+        history = target.get("history") or {}
+        for commit in history.get("nodes") or []:
+            ts = commit.get("committedDate") if commit else None
+            if ts:
+                parsed = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(WIB)
+                hour_counts[parsed.hour] += 1
 
     langs = sorted(lang_totals.values(), key=lambda item: item["size"], reverse=True)
-    return days, langs, repo_count
+    return days, langs, repo_count, hour_counts
 
 
 def catmull_rom_path(points: list[tuple[float, float]]) -> str:
@@ -286,6 +308,66 @@ def render_top_languages_svg(langs: list[dict], repo_count: int) -> str:
 """
 
 
+def render_productive_time_svg(hour_counts: list[int]) -> str:
+    width, height = 820, 235
+    pad_left, pad_right, pad_top, pad_bottom = 36, 36, 52, 54
+    plot_w = width - pad_left - pad_right
+    plot_h = height - pad_top - pad_bottom
+    baseline_y = pad_top + plot_h
+
+    total = sum(hour_counts)
+    max_count = max(hour_counts) if hour_counts else 0
+    peak_hour = hour_counts.index(max_count) if max_count > 0 else 0
+    scale_max = max(max_count, 1)
+
+    slot_w = plot_w / 24.0
+    bar_w = max(10.0, slot_w - 8.0)
+
+    bars: list[str] = []
+    labels: list[str] = []
+    for hr in range(24):
+        count = hour_counts[hr]
+        x = pad_left + hr * slot_w + (slot_w - bar_w) / 2.0
+        bar_h = (count / scale_max) * plot_h if count > 0 else 4.0
+        y = baseline_y - bar_h
+        if count == 0:
+            fill = GRID
+            opacity = "0.8"
+        elif hr == peak_hour:
+            fill = ORANGE
+            opacity = "1.0"
+        else:
+            fill = CYAN
+            opacity = f"{0.45 + 0.55 * (count / scale_max):.2f}"
+        bars.append(
+            f'<rect x="{x:.2f}" y="{y:.2f}" width="{bar_w:.2f}" height="{bar_h:.2f}" '
+            f'rx="3" ry="3" fill="{fill}" opacity="{opacity}">'
+            f'<title>{hr:02d}:00 WIB — {count} commit{"s" if count != 1 else ""}</title></rect>'
+        )
+        if hr % 3 == 0 or hr == 23:
+            labels.append(
+                f'<text x="{x + bar_w / 2.0:.2f}" y="{baseline_y + 18}" text-anchor="middle" '
+                f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+                f'font-size="10.5" fill="{MUTED}">{hr:02d}</text>'
+            )
+
+    summary = (
+        f"most active around {peak_hour:02d}:00 WIB · {total} recent commit{'s' if total != 1 else ''}"
+        if total > 0
+        else "no public commit timestamps yet"
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Productive coding hours (WIB)">
+  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="1.5" />
+  <text x="{width / 2:.0f}" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1" fill="{TEXT}">productive time (WIB / UTC+7)</text>
+  <line x1="{pad_left}" y1="{baseline_y:.2f}" x2="{width - pad_right}" y2="{baseline_y:.2f}" stroke="{GRID}" stroke-width="1" />
+  {"".join(bars)}
+  {"".join(labels)}
+  <text x="{width - pad_right}" y="{height - 12}" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="{MUTED}">{escape(summary)}</text>
+</svg>
+"""
+
+
 def run_self_test() -> int:
     today = dt.date(2026, 12, 22)
     sample_counts = [
@@ -301,10 +383,12 @@ def run_self_test() -> int:
         {"name": "JavaScript", "color": "#f1e05a", "size": 9500},
         {"name": "CSS", "color": "#663399", "size": 4200},
     ]
+    hours = [0, 0, 1, 0, 0, 0, 0, 2, 5, 6, 8, 4, 2, 3, 6, 5, 4, 7, 11, 14, 10, 8, 4, 2]
     stream_svg = render_commit_stream_svg(days)
     lang_svg = render_top_languages_svg(langs, 4)
+    prod_svg = render_productive_time_svg(hours)
 
-    for label, svg in (("commit-stream", stream_svg), ("top-languages", lang_svg)):
+    for label, svg in (("commit-stream", stream_svg), ("top-languages", lang_svg), ("productive-time", prod_svg)):
         ET.fromstring(svg)
         assert "<svg" in svg and "</svg>" in svg, f"{label} missing svg wrapper"
     print("SELF_TEST_OK")
@@ -322,7 +406,7 @@ def main() -> int:
         return 1
 
     try:
-        days, langs, repo_count = fetch_github_data(username, token)
+        days, langs, repo_count, hour_counts = fetch_github_data(username, token)
     except urllib.error.HTTPError as exc:
         print(f"GitHub API HTTP error: {exc.code} {exc.reason}", file=sys.stderr)
         return 1
@@ -330,7 +414,11 @@ def main() -> int:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "commit-stream.svg").write_text(render_commit_stream_svg(days), encoding="utf-8")
     (ASSETS_DIR / "top-languages.svg").write_text(render_top_languages_svg(langs, repo_count), encoding="utf-8")
-    print(f"Generated analytics SVGs for {username} ({sum(c for _, c in days)} contributions, {len(langs)} languages).")
+    (ASSETS_DIR / "productive-time.svg").write_text(render_productive_time_svg(hour_counts), encoding="utf-8")
+    print(
+        f"Generated analytics SVGs for {username} "
+        f"({sum(c for _, c in days)} contributions, {len(langs)} languages, {sum(hour_counts)} recent commits)."
+    )
     return 0
 
 
