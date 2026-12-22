@@ -58,7 +58,15 @@ I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Ma
 ---
 
 <p align="center">
-  <img width="92%" src="./assets/commit-stream.svg" alt="Kallwann1 commit stream" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kallwann1/Kallwann1/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Kallwann1/Kallwann1/output/github-contribution-grid-snake.svg" />
+    <img alt="Kallwann1 contribution snake" src="https://raw.githubusercontent.com/Kallwann1/Kallwann1/output/github-contribution-grid-snake-dark.svg" width="96%" />
+  </picture>
+</p>
+
+<p align="center">
+  <img height="165" src="https://streak-stats.demolab.com?user=Kallwann1&theme=tokyonight&hide_border=false&border=2b4558&background=0d1117&ring=38bdf8&fire=ff6b2b&currStreakLabel=38bdf8" alt="Kallwann1 GitHub streak stats" />
 </p>
 
 <p align="center">
