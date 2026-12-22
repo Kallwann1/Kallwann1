@@ -23,7 +23,7 @@
 
 ## whoami
 
-I'm **Haikal** —  an Informatics Engineering student building web applications with **Laravel, PHP, MySQL, JavaScript, Bootstrap, and Docker**. Focused on turning ideas into clean, working systems deployed end-to-end.
+I'm **Haikal** — an Informatics Engineering student at **Universitas Negeri Malang**. I build clean, reliable, and well-structured web applications across **TypeScript, Next.js, Laravel, Node.js, PostgreSQL, and Docker** — pairing solid backend architecture with sharp, responsive UI. Currently open to internships, freelance, and interesting collaborations.
 
 ---
 
@@ -54,7 +54,7 @@ I'm **Haikal** —  an Informatics Engineering student building web applications
 ---
 
 <p align="center">
-  <img width="92%" src="https://github-readme-activity-graph.vercel.app/graph?username=Kallwann1&bg_color=0d1117&color=38bdf8&line=38bdf8&point=ff6b2b&area=true&area_color=1e293b&hide_border=false&border_color=30363d&custom_title=commit%20stream" alt="Kallwann1 commit stream" />
+  <img width="88%" src="./profile-summary-card-output/tokyonight/0-profile-details.svg" alt="Kallwann1 contribution graph" />
 </p>
 
 <p align="center">
