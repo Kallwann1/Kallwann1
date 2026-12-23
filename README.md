@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="./assets/profile-banner.png" width="100%" alt="Haikal profile banner" />
+</p>
+
+<p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,55:1e293b,100:38bdf8&height=95&section=header" width="100%" alt="Header wave" />
 </p>
 
