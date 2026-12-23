@@ -83,12 +83,9 @@ I'm **Haikal**  an Informatics Engineering student at **Universitas Negeri Malan
 
 <br/>
 
-<a href="https://github.com/Kallwann1">
-  <img src="https://img.shields.io/badge/GitHub-161b22?style=flat-square&logo=github&logoColor=f0f6fc" alt="GitHub" />
-</a>
-<a href="mailto:ridwanfahri2504@gmail.com">
-  <img src="https://img.shields.io/badge/Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Gmail" />
-</a>
+<a href="https://github.com/Kallwann1"><img src="https://img.shields.io/badge/GitHub-161b22?style=flat-square&logo=github&logoColor=f0f6fc" alt="GitHub" /></a>
+<a href="mailto:ridwanfahri2504@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Gmail" /></a>
+<a href="https://kallspace.my.id"><img src="https://img.shields.io/badge/Portfolio-38BDF8?style=flat-square&logo=vercel&logoColor=0d1117" alt="Portfolio" /></a>
 <img src="https://komarev.com/ghpvc/?username=Kallwann1&color=38bdf8&style=flat-square&label=views" alt="Profile views" />
 
 </div>
