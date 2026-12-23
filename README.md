@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/profile-banner.jpeg" width="100%" alt="Haikal profile banner" />
+  <img src="./assets/profile-banner.png" width="100%" alt="Haikal profile banner" />
 </p>
 
 <p align="center">
